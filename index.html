@@ -461,6 +461,21 @@
       .menu li:nth-child(2) { border-top: 1px solid var(--line-light); }
     }
 
+    .menu-group + .menu-group { margin-top: 2.75rem; }
+    .menu-group-title {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #666;
+      margin: 0 0 0.75rem;
+    }
+    .menu-group .menu { border-top: 1px solid var(--line-light); }
+    @media (min-width: 800px) {
+      .menu-group + .menu-group { margin-top: 3.25rem; }
+      .menu-group .menu { border-top: 0; }
+    }
+
     .more-services {
       margin-top: 2.75rem;
       border-top: 1px solid var(--line-light);
@@ -722,50 +737,72 @@
       <div class="wrap">
         <h2 class="section-title" id="menu-title">Services</h2>
         <p class="lede">A complete menu, priced clearly.</p>
-        <ul class="menu">
-          <li>
-            <span class="svc-name">The Top Barber Experience</span>
-            <span class="svc-price">$200</span>
-            <p class="svc-note">2 hours &middot; Haircut, beard trim or hot-towel shave, ear and nose waxing, black mask, and The Facial Experience &middot; <a href="https://app.salonlofts.com/top_barber/schedule/service/663188">Book</a></p>
-          </li>
-          <li>
-            <span class="svc-name">The Facial Experience</span>
-            <span class="svc-price">$100</span>
-            <p class="svc-note">60 min &middot; Hot towels, cleanse, mask, finishing cream &middot; <a href="https://app.salonlofts.com/top_barber/schedule/service/663187">Book</a></p>
-          </li>
-          <li>
-            <span class="svc-name">Layered Scissor Cut</span>
-            <span class="svc-price">$70</span>
-          </li>
-          <li>
-            <span class="svc-name">Haircut + Beard</span>
-            <span class="svc-price">$76 / $81</span>
-          </li>
-          <li>
-            <span class="svc-name">Skin Fade</span>
-            <span class="svc-price">$58</span>
-          </li>
-          <li>
-            <span class="svc-name">Classic Cut</span>
-            <span class="svc-price">$53</span>
-          </li>
-          <li>
-            <span class="svc-name">Royal Shave</span>
-            <span class="svc-price">$45</span>
-            <p class="svc-note">Hot towel, steamer</p>
-          </li>
-        </ul>
-
-        <details class="more-services">
-          <summary>Additional services</summary>
+        <div class="menu-group" role="group" aria-labelledby="menu-group-1">
+          <h3 class="menu-group-title" id="menu-group-1">Haircuts</h3>
           <ul class="menu">
+            <li>
+              <span class="svc-name">Layered Scissor Cut</span>
+              <span class="svc-price">$70</span>
+            </li>
+            <li>
+              <span class="svc-name">Skin Fade</span>
+              <span class="svc-price">$58</span>
+            </li>
+            <li>
+              <span class="svc-name">Classic Cut</span>
+              <span class="svc-price">$53</span>
+            </li>
             <li>
               <span class="svc-name">Kids Cut</span>
               <span class="svc-price">$45</span>
             </li>
+          </ul>
+        </div>
+        <div class="menu-group" role="group" aria-labelledby="menu-group-2">
+          <h3 class="menu-group-title" id="menu-group-2">Haircut + Beard</h3>
+          <ul class="menu">
+            <li>
+              <span class="svc-name">Haircut + Shave</span>
+              <span class="svc-price">$90</span>
+              <p class="svc-note"><a href="https://app.salonlofts.com/top_barber/schedule/service/662877">Book</a></p>
+            </li>
+            <li>
+              <span class="svc-name">Haircut + Beard</span>
+              <span class="svc-price">$76 / $81</span>
+            </li>
             <li>
               <span class="svc-name">Edge Up + Beard</span>
               <span class="svc-price">$35</span>
+            </li>
+          </ul>
+        </div>
+        <div class="menu-group" role="group" aria-labelledby="menu-group-3">
+          <h3 class="menu-group-title" id="menu-group-3">The Experiences</h3>
+          <ul class="menu">
+            <li>
+              <span class="svc-name">The Top Barber Experience</span>
+              <span class="svc-price">$200</span>
+              <p class="svc-note">2 hours &middot; Haircut, beard trim or hot-towel shave, ear and nose waxing, black mask, and The Facial Experience &middot; <a href="https://app.salonlofts.com/top_barber/schedule/service/663188">Book</a></p>
+            </li>
+            <li>
+              <span class="svc-name">The Executive Experience</span>
+              <span class="svc-price">$115</span>
+              <p class="svc-note">75 min &middot; Haircut, beard trim or hot-towel shave, ear and nose waxing, and a black mask &middot; <a href="https://app.salonlofts.com/top_barber/schedule/service/662879">Book</a></p>
+            </li>
+            <li>
+              <span class="svc-name">The Facial Experience</span>
+              <span class="svc-price">$100</span>
+              <p class="svc-note">60 min &middot; Hot towels, cleanse, mask, finishing cream &middot; <a href="https://app.salonlofts.com/top_barber/schedule/service/663187">Book</a></p>
+            </li>
+          </ul>
+        </div>
+        <div class="menu-group" role="group" aria-labelledby="menu-group-4">
+          <h3 class="menu-group-title" id="menu-group-4">Add-ons</h3>
+          <ul class="menu">
+            <li>
+              <span class="svc-name">Royal Shave</span>
+              <span class="svc-price">$45</span>
+              <p class="svc-note">Hot towel, steamer</p>
             </li>
             <li>
               <span class="svc-name">Beard Trim</span>
@@ -780,7 +817,7 @@
               <span class="svc-price">$18 each</span>
             </li>
           </ul>
-        </details>
+        </div>
       </div>
     </section>
 
