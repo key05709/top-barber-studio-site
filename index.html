@@ -313,6 +313,19 @@
       min-height: 44px;
       flex: none;
     }
+    .btn-book::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 36%, rgba(255, 244, 220, 0.55) 50%, transparent 64%);
+      transform: translateX(-130%);
+      animation: book-shimmer 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes book-shimmer {
+      0%, 58% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
 
     .book-bar {
       position: fixed;
@@ -345,22 +358,38 @@
       text-align: center;
       padding: 2.75rem var(--pad) 4.5rem;
     }
-    .hero-glow {
+    .hero-slides {
       position: absolute;
-      width: min(42rem, 120vw);
-      height: min(42rem, 120vw);
-      left: 50%;
-      top: 38%;
-      transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(196, 163, 106, 0.18), transparent 62%);
+      inset: -14% 0;
+      z-index: 0;
       pointer-events: none;
-      animation: glow 8s ease-in-out infinite;
     }
-    @keyframes glow {
-      0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
-      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.07); }
+    .hero-slides img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.15s var(--ease);
     }
-    .hero-inner { position: relative; z-index: 1; width: min(46rem, 100%); }
+    .hero-slides img.is-on {
+      opacity: 1;
+      animation: hero-drift 16s ease-in-out infinite alternate;
+    }
+    @keyframes hero-drift {
+      from { transform: scale(1.06) translate3d(0, 0, 0); }
+      to { transform: scale(1.12) translate3d(0, -1.6%, 0); }
+    }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at center, rgba(8, 8, 8, 0.78) 0%, rgba(8, 8, 8, 0.5) 52%, rgba(8, 8, 8, 0.66) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; width: min(46rem, 100%); }
     .hero-mark {
       width: min(11.5rem, 46vw);
       height: auto;
@@ -459,42 +488,23 @@
       transform-origin: left;
     }
 
-    .experience-list {
-      display: grid;
-      gap: 0;
-      border-top: 1px solid var(--line);
-    }
-    .experience-list article {
-      padding: 1.45rem 0;
-      border-bottom: 1px solid var(--line);
-      transition: padding 0.35s var(--ease);
-    }
-    .experience-list h3 {
-      font-size: 0.95rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-    .experience-list p {
+    .punch {
+      list-style: none;
       margin: 0;
-      color: var(--muted);
-      font-weight: 300;
-      max-width: 36rem;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
     }
-    .num {
-      display: block;
-      font-family: var(--serif);
-      color: var(--gold);
-      letter-spacing: 0.18em;
-      font-size: 0.72rem;
-      margin-bottom: 0.45rem;
+    .punch li {
+      margin: 0;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--line);
+      font-size: clamp(1.08rem, 2.2vw, 1.28rem);
+      font-weight: 300;
+      line-height: 1.4;
     }
     @media (min-width: 800px) {
-      .experience-list {
-        grid-template-columns: 1fr 1fr;
-        column-gap: 3.5rem;
-      }
-      .experience-list article:hover { padding-left: 0.4rem; }
+      .punch { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
     }
 
     .signatures {
@@ -940,6 +950,7 @@
       .js .reveal { opacity: 1; transform: none; }
       .js .book-bar { transform: none; }
       .track { scroll-behavior: auto; }
+      .hero-slides { transform: none !important; }
     }
   </style>
   <!-- Google tag (gtag.js) -->
@@ -977,13 +988,21 @@
         <a href="#gallery">Gallery</a>
         <a href="#location">Location</a>
       </nav>
-      <a class="btn btn-solid btn-header" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
+      <a class="btn btn-solid btn-header btn-book" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
-      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-slides" aria-hidden="true">
+        <img class="is-on" src="assets/gallery-01.jpg" width="900" height="1125" alt="" fetchpriority="high">
+        <img src="assets/gallery-02.jpg" width="900" height="1125" alt="">
+        <img src="assets/gallery-03.jpg" width="900" height="1125" alt="">
+        <img src="assets/gallery-04.jpg" width="900" height="1125" alt="">
+        <img src="assets/gallery-05.jpg" width="900" height="1125" alt="">
+        <img src="assets/gallery-06.jpg" width="900" height="1125" alt="">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <h1>
           <img class="hero-mark" src="assets/tb-mark-white.svg" width="1000" height="1000" alt="" fetchpriority="high">
@@ -995,7 +1014,7 @@
         <p class="eyebrow">Flagler Village · Downtown Fort Lauderdale</p>
         <p class="deck">A private, one-chair grooming studio. An hour that's yours, then you get on with the day.</p>
         <p class="tagline">By appointment &middot; Limited same-day availability.<br>Text <a href="sms:+17867705641">786.770.5641</a> for <span class="nowrap">same-day appointments.</span></p>
-        <a class="btn btn-solid" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
+        <a class="btn btn-solid btn-book" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
         <p class="where">Salon Lofts Flagler Village · Loft 12</p>
       </div>
     </section>
@@ -1005,39 +1024,11 @@
         <div class="band-rule" aria-hidden="true"></div>
         <p class="kicker">The Studio</p>
         <h2 class="section-title reveal" id="experience-title">The Experience</h2>
-        <p class="lede reveal">An unhurried appointment in a private loft — reserved for professionals who value a considered grooming experience. You get the time. You leave looking like you meant to.</p>
-        <div class="experience-list">
-          <article class="reveal">
-            <span class="num" aria-hidden="true">01</span>
-            <h3>A private one-chair studio</h3>
-            <p>A single chair in a private loft at Salon Lofts Flagler Village. The appointment is yours alone.</p>
-          </article>
-          <article class="reveal">
-            <span class="num" aria-hidden="true">02</span>
-            <h3>By appointment &middot; Limited same-day availability</h3>
-            <p>Visits are scheduled in advance, so the studio remains quiet and the service unhurried. Text <a href="sms:+17867705641">786.770.5641</a> for same-day appointments.</p>
-          </article>
-          <article class="reveal">
-            <span class="num" aria-hidden="true">03</span>
-            <h3>Hot-towel shaves</h3>
-            <p>A royal shave with a hot towel and steamer, or a haircut and shave together.</p>
-          </article>
-          <article class="reveal">
-            <span class="num" aria-hidden="true">04</span>
-            <h3>Unhurried service</h3>
-            <p>Time is set aside for precise work — a clean scissor cut, a classic taper, or a finished shave.</p>
-          </article>
-          <article class="reveal">
-            <span class="num" aria-hidden="true">05</span>
-            <h3>Complimentary drinks</h3>
-            <p>Complimentary non-alcoholic drinks are offered during the appointment.</p>
-          </article>
-          <article class="reveal">
-            <span class="num" aria-hidden="true">06</span>
-            <h3>Arriving is simple</h3>
-            <p>In Flagler Village, downtown Fort Lauderdale. Paid street parking is available out front, plus a garage nearby.</p>
-          </article>
-        </div>
+        <ul class="punch">
+          <li class="reveal">Private one-chair loft, so it's just you.</li>
+          <li class="reveal">Hot towels, drinks, no rush.</li>
+          <li class="reveal">Book ahead, or text <a href="sms:+17867705641">786.770.5641</a> for same-day.</li>
+        </ul>
       </div>
     </section>
 
@@ -1054,7 +1045,7 @@
             <p class="price">$200</p>
             <p class="dur">2 hours (120 min) &middot; By appointment</p>
             <p class="desc">Our top service, 2 hours: a haircut, your choice of a beard trim or a hot-towel shave, ear and nose waxing, a black mask, and The Facial Experience. By appointment.</p>
-            <a class="btn" href="https://app.salonlofts.com/top_barber/schedule/service/663188">Book Now</a>
+            <a class="btn btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/663188">Book Now</a>
           </article>
           <article class="signature reveal">
             <p class="label">Signature</p>
@@ -1062,13 +1053,13 @@
             <p class="price">$115</p>
             <p class="dur">75 min &middot; By appointment</p>
             <p class="desc">A 75-minute full grooming visit: a haircut, your choice of a beard trim or a hot-towel shave, ear and nose waxing, and a black mask. By appointment.</p>
-            <a class="btn btn-dark" href="https://app.salonlofts.com/top_barber/schedule/service/662879">Book Now</a>
+            <a class="btn btn-dark btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/662879">Book Now</a>
           </article>
           <article class="signature reveal">
             <p class="label">Signature</p>
             <h3>Haircut + Shave</h3>
             <p class="price">$90</p>
-            <a class="btn btn-dark" href="https://app.salonlofts.com/top_barber/schedule/service/662877">Book Now</a>
+            <a class="btn btn-dark btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/662877">Book Now</a>
           </article>
           <article class="signature reveal">
             <p class="label">Signature</p>
@@ -1076,7 +1067,7 @@
             <p class="price">$100</p>
             <p class="dur">60 min &middot; By appointment</p>
             <p class="desc">A 60-minute facial experience: steamed hot towels, a cleanse, a mask, and a finishing cream or lotion applied to the face. A full grooming reset before a meeting or after a cut. By appointment.</p>
-            <a class="btn btn-dark" href="https://app.salonlofts.com/top_barber/schedule/service/663187">Book Now</a>
+            <a class="btn btn-dark btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/663187">Book Now</a>
           </article>
         </div>
       </div>
@@ -1308,7 +1299,7 @@
   </footer>
 
   <div class="book-bar" aria-label="Book an appointment">
-    <a class="btn btn-solid" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
+    <a class="btn btn-solid btn-book" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
   </div>
   <script>
     /* INSTAGRAM: change this one line to swap the account everywhere on the page. */
@@ -1425,6 +1416,56 @@
     });
     paint();
 
+    let autoTimer = 0;
+    let autoPaused = false;
+    function armAuto() {
+      window.clearInterval(autoTimer);
+      if (reduce || autoPaused) return;
+      autoTimer = window.setInterval(() => go(active + 1), 4200);
+    }
+    function pauseAuto() {
+      autoPaused = true;
+      window.clearInterval(autoTimer);
+    }
+    function resumeAuto() {
+      autoPaused = false;
+      armAuto();
+    }
+    carousel.addEventListener("pointerenter", pauseAuto);
+    carousel.addEventListener("pointerleave", resumeAuto);
+    carousel.addEventListener("focusin", pauseAuto);
+    carousel.addEventListener("focusout", (event) => {
+      if (!carousel.contains(event.relatedTarget)) resumeAuto();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) window.clearInterval(autoTimer);
+      else if (!autoPaused) armAuto();
+    });
+    armAuto();
+
+    const heroFrames = [...document.querySelectorAll(".hero-slides img")];
+    let heroFrame = 0;
+    if (!reduce && heroFrames.length > 1) {
+      window.setInterval(() => {
+        if (document.hidden) return;
+        heroFrame = (heroFrame + 1) % heroFrames.length;
+        heroFrames.forEach((img, i) => img.classList.toggle("is-on", i === heroFrame));
+      }, 4600);
+    }
+    const heroMedia = document.querySelector(".hero-slides");
+    if (!reduce && heroMedia) {
+      let pending = false;
+      window.addEventListener("scroll", () => {
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(() => {
+          const y = Math.max(0, Math.min(window.scrollY, window.innerHeight));
+          heroMedia.style.transform = "translate3d(0," + (y * 0.16) + "px,0)";
+          pending = false;
+        });
+      }, { passive: true });
+    }
+
     const dialog = document.querySelector(".lightbox");
     const dialogImg = dialog.querySelector("img");
     const dialogCaption = dialog.querySelector(".lightbox-bar p");
@@ -1438,6 +1479,7 @@
       dialogImg.alt = shot.querySelector("img").alt;
       dialogCaption.textContent = shot.dataset.caption;
       if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+      pauseAuto();
     }
     shots.forEach((shot, i) => {
       shot.addEventListener("click", () => openPhoto(i));
@@ -1452,6 +1494,7 @@
     dialog.addEventListener("close", () => {
       const current = shots[lightIndex];
       if (current) current.focus();
+      resumeAuto();
     });
 
     let touchX = null;
