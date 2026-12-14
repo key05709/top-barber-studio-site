@@ -15,10 +15,13 @@
   <meta name="twitter:title" content="Top Barber Studio | Private Grooming in Flagler Village">
   <meta name="twitter:description" content="A private, one-chair grooming studio in Flagler Village, downtown Fort Lauderdale. By appointment · Limited same-day availability. Text 786.770.5641 for same-day appointments.">
   <meta name="twitter:image" content="assets/og.jpg">
-  <link rel="icon" type="image/svg+xml" href="assets/tb-mark-white.svg">
+  <link rel="icon" href="assets/tb-mark-black.svg" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/tb-mark-white.svg" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/tb-mark-white.svg" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,68 +64,60 @@
   </script>
   <style>
     :root {
-      --black: #000;
-      --ink: #111;
-      --charcoal: #161616;
-      --line: #2a2a2a;
-      --line-light: #dcdcdc;
-      --muted: #8a8a8a;
-      --silver: #c4c4c4;
-      --white: #fff;
-      --off: #f4f4f2;
+      --black: #0b0b0b;
+      --ink: #161412;
+      --cream: #f3eee4;
+      --ivory: #faf6ef;
+      --paper: #fffdf8;
+      --gold: #c4a36a;
+      --gold-deep: #74592a;
+      --line: rgba(196, 163, 106, 0.38);
+      --muted: #b7aea3;
+      --muted-ink: #5c564c;
+      --white: #f6f1e8;
       --max: 1080px;
-      --pad: clamp(1.5rem, 5vw, 3rem);
-      --header: 4.5rem;
+      --pad: clamp(1.15rem, 4.5vw, 2.5rem);
+      --header: 4.15rem;
       --serif: "Cinzel", "Times New Roman", Times, serif;
       --sans: "Libre Franklin", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
     body {
       margin: 0;
       background: var(--black);
       color: var(--white);
       font-family: var(--sans);
       font-size: 1.02rem;
-      line-height: 1.7;
+      line-height: 1.65;
       font-weight: 400;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      padding-bottom: 4.75rem;
     }
-    @media (min-width: 768px) {
-      body { padding-bottom: 0; }
-    }
-
     img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; }
+    button, summary { font: inherit; color: inherit; }
     h1, h2, h3, h4 {
       font-family: var(--serif);
       font-weight: 500;
-      letter-spacing: 0.1em;
-      line-height: 1.2;
+      letter-spacing: 0.08em;
+      line-height: 1.15;
       margin: 0;
+      text-wrap: balance;
     }
+    p { text-wrap: pretty; }
+    ::selection { background: var(--gold); color: var(--black); }
 
     .skip {
       position: absolute;
       left: 1rem;
       top: -4rem;
-      background: var(--white);
+      background: var(--gold);
       color: var(--black);
       padding: 0.6rem 1rem;
-      z-index: 200;
+      z-index: 300;
       font-weight: 600;
     }
     .skip:focus { top: 1rem; }
@@ -132,42 +127,62 @@
       margin-inline: auto;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(0,0,0,0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      background: rgba(11, 11, 11, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.4s var(--ease);
     }
+    .site-header.is-scrolled { border-bottom-color: var(--line); }
     .site-header .inner {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
       min-height: var(--header);
+      position: relative;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       text-decoration: none;
+      margin-right: auto;
     }
     .brand img { width: 2.35rem; height: 2.35rem; }
     .brand span {
       font-family: var(--serif);
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      font-weight: 500;
     }
-    @media (max-width: 419px) {
+    @media (max-width: 519px) {
       .brand span { display: none; }
     }
-    .nav {
-      display: none;
+
+    .nav-toggle {
+      background: none;
+      border: 0;
+      cursor: pointer;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      padding: 0.7rem 0.35rem;
+      min-height: 44px;
+      display: inline-flex;
       align-items: center;
-      gap: 1.6rem;
+    }
+    .nav-toggle .when-open { display: none; }
+    .nav-toggle[aria-expanded="true"] .when-closed { display: none; }
+    .nav-toggle[aria-expanded="true"] .when-open { display: inline; }
+    .nav {
       list-style: none;
       margin: 0;
       padding: 0;
@@ -177,11 +192,68 @@
       font-size: 0.68rem;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--silver);
+      color: var(--muted);
+      position: relative;
     }
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.3rem;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .nav a:hover::after,
+    .nav a:focus-visible::after { transform: scaleX(1); }
     .nav a:hover, .nav a:focus-visible { color: var(--white); }
+
+    @media (max-width: 899px) {
+      .js .nav { display: none; }
+      .js .nav.is-open {
+        display: flex;
+        position: absolute;
+        left: calc(var(--pad) * -1);
+        right: calc(var(--pad) * -1);
+        top: 100%;
+        background: rgba(11, 11, 11, 0.98);
+        border-bottom: 1px solid var(--line);
+        padding: 0.35rem var(--pad) 0.85rem;
+        flex-direction: column;
+        z-index: 110;
+      }
+      .nav a {
+        display: flex;
+        align-items: center;
+        min-height: 48px;
+        border-bottom: 1px solid rgba(196, 163, 106, 0.18);
+      }
+      .nav a:last-child { border-bottom: 0; }
+    }
     @media (min-width: 900px) {
-      .nav { display: flex; }
+      .site-header .inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+      .nav-toggle { display: none; }
+      .brand { margin-right: 0; justify-self: start; }
+      .nav,
+      .js .nav {
+        display: flex;
+        align-items: center;
+        gap: 1.55rem;
+        margin: 0;
+        position: static;
+        background: none;
+        border: 0;
+        padding: 0;
+        justify-self: center;
+      }
+      .btn-header { justify-self: end; }
     }
 
     .btn {
@@ -193,46 +265,53 @@
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      border: 1px solid var(--white);
-      padding: 1rem 2rem;
-      transition: background 0.2s ease, color 0.2s ease;
+      border: 1px solid var(--gold);
+      padding: 0.95rem 1.6rem;
+      min-height: 48px;
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
+      color: var(--white);
+      background: transparent;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      transition: color 0.3s var(--ease), border-color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+      z-index: -1;
     }
     .btn:hover, .btn:focus-visible {
-      background: var(--white);
       color: var(--black);
+      border-color: var(--gold);
     }
+    .btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); }
+    .btn:active { transform: scale(0.98); }
     .btn-solid {
-      background: var(--white);
+      background: var(--gold);
       color: var(--black);
-      border-color: var(--white);
+      border-color: var(--gold);
     }
-    .btn-solid:hover, .btn-solid:focus-visible {
-      background: transparent;
-      color: var(--white);
-    }
+    .btn-solid::before { background: var(--white); }
+    .btn-solid:hover, .btn-solid:focus-visible { color: var(--black); }
     .btn-dark {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-    }
-    .btn-dark:hover, .btn-dark:focus-visible {
       background: transparent;
-      color: var(--black);
-      border-color: var(--black);
+      color: var(--ink);
+      border-color: var(--ink);
     }
+    .btn-dark::before { background: var(--ink); }
+    .btn-dark:hover, .btn-dark:focus-visible { color: var(--cream); border-color: var(--ink); }
     .btn-header {
-      padding: 0.65rem 1.15rem;
-      font-size: 0.66rem;
-    }
-    :focus-visible {
-      outline: 2px solid var(--white);
-      outline-offset: 3px;
-    }
-    .on-light :focus-visible,
-    .btn-dark:focus-visible {
-      outline-color: var(--black);
+      padding: 0.7rem 0.95rem;
+      font-size: 0.64rem;
+      min-height: 44px;
+      flex: none;
     }
 
     .book-bar {
@@ -241,82 +320,144 @@
       right: 0;
       bottom: 0;
       z-index: 120;
-      padding: 0.7rem 1.15rem calc(0.7rem + env(safe-area-inset-bottom));
-      background: var(--black);
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+      background: rgba(11, 11, 11, 0.96);
       border-top: 1px solid var(--line);
+      transform: none;
     }
     .book-bar .btn { width: 100%; }
+    .js .book-bar {
+      transform: translateY(110%);
+      transition: transform 0.45s var(--ease);
+    }
+    .js .book-bar.is-on { transform: translateY(0); }
     @media (min-width: 768px) {
       .book-bar { display: none; }
     }
 
     .hero {
+      position: relative;
+      overflow: hidden;
       min-height: calc(100svh - var(--header));
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 5rem var(--pad) 5.5rem;
-      background: radial-gradient(ellipse at center, #141414 0%, #000 68%);
+      padding: 2.75rem var(--pad) 4.5rem;
     }
-    .hero-logo { width: min(8.25rem, 36vw); height: auto; margin: 0 auto 2.25rem; }
-    .hero .eyebrow {
+    .hero-glow {
+      position: absolute;
+      width: min(42rem, 120vw);
+      height: min(42rem, 120vw);
+      left: 50%;
+      top: 38%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(196, 163, 106, 0.18), transparent 62%);
+      pointer-events: none;
+      animation: glow 8s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.07); }
+    }
+    .hero-inner { position: relative; z-index: 1; width: min(46rem, 100%); }
+    .hero-mark {
+      width: min(11.5rem, 46vw);
+      height: auto;
+      margin: 0 auto 1.15rem;
+    }
+    .wordmark-slot { display: flex; justify-content: center; }
+    .wordmark {
+      width: min(40rem, 100%);
+      height: auto;
+      /* Right side of the lettering is heavier. Shift left onto the optical center. */
+      transform: translateX(-1.6%);
+    }
+    .gold-rule {
+      width: min(9rem, 36vw);
+      height: 1px;
+      margin: 1.35rem auto 1.5rem;
+      background: linear-gradient(90deg, transparent, var(--gold), #f0e2c4, var(--gold), transparent);
+      background-size: 200% 100%;
+      animation: sheen 5.5s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes sheen {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    .eyebrow, .kicker {
       font-size: 0.68rem;
-      letter-spacing: 0.32em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--silver);
-      margin: 0 0 1.35rem;
-    }
-    .hero h1 {
-      font-size: clamp(2rem, 7.4vw, 4.35rem);
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .hero .tagline {
-      margin: 1.5rem auto 0;
-      font-size: clamp(1.02rem, 2.2vw, 1.2rem);
-      font-weight: 300;
-      letter-spacing: 0.03em;
-      color: var(--silver);
-      max-width: 40rem;
-      line-height: 1.65;
+      color: var(--gold);
+      margin: 0 0 0.9rem;
     }
     @media (max-width: 419px) {
-      .hero .eyebrow { letter-spacing: 0.16em; }
+      .eyebrow { letter-spacing: 0.14em; }
     }
-    .hero .btn { min-width: 14.5rem; margin-top: 2.5rem; }
-    .hero .where {
-      margin-top: 2rem;
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
+    .deck {
+      margin: 0 auto;
+      max-width: 34rem;
+      font-weight: 300;
+      font-size: clamp(1.05rem, 2.6vw, 1.28rem);
+      line-height: 1.55;
+      color: var(--white);
+    }
+    .tagline {
+      margin: 1.15rem auto 0;
+      max-width: 36rem;
+      color: var(--muted);
+      font-weight: 300;
+      font-size: 0.98rem;
+    }
+    .nowrap { white-space: nowrap; }
+    a[href^="sms:"] {
+      color: var(--white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      white-space: nowrap;
+      padding: 0.2rem 0.15rem;
+      letter-spacing: 0.04em;
+      font-weight: 500;
+    }
+    .on-light a[href^="sms:"] { color: var(--ink); }
+    .tagline a[href^="sms:"] {
+      font-size: 1.08em;
+      letter-spacing: 0.06em;
+    }
+    .hero .btn { min-width: min(16rem, 100%); margin-top: 1.75rem; }
+    .where {
+      margin: 1.35rem 0 0;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
     }
 
-    section { padding: 5.25rem 0; }
-    @media (min-width: 768px) { section { padding: 7rem 0; } }
-    .kicker {
-      font-size: 0.66rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 0.85rem;
-    }
-    .on-light .kicker { color: #666; }
+    section { padding: 4.5rem 0; scroll-margin-top: calc(var(--header) + 0.5rem); }
+    @media (min-width: 768px) { section { padding: 6.25rem 0; } }
+    .on-light { background: var(--cream); color: var(--ink); }
+    .on-light .lede, .on-light .svc-note, .on-light .quiet { color: var(--muted-ink); }
     .section-title {
-      font-size: clamp(1.7rem, 3.8vw, 2.45rem);
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
       text-transform: uppercase;
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.85rem;
     }
     .lede {
-      max-width: 34rem;
-      color: var(--silver);
-      margin: 0 0 3rem;
+      max-width: 36rem;
+      color: var(--muted);
+      margin: 0 0 2.4rem;
       font-weight: 300;
+      font-size: 1.05rem;
     }
-    .on-light { background: var(--off); color: var(--ink); }
-    .on-light .lede { color: #4a4a4a; }
+    .band-rule {
+      width: min(7rem, 28vw);
+      height: 1px;
+      background: var(--gold);
+      margin: 0 0 1.35rem;
+      transform-origin: left;
+    }
 
     .experience-list {
       display: grid;
@@ -324,117 +465,177 @@
       border-top: 1px solid var(--line);
     }
     .experience-list article {
-      display: grid;
-      gap: 0.4rem;
-      padding: 1.65rem 0;
+      padding: 1.45rem 0;
       border-bottom: 1px solid var(--line);
-    }
-    @media (min-width: 720px) {
-      .experience-list {
-        grid-template-columns: 1fr 1fr;
-        column-gap: 4.5rem;
-        border-top: 0;
-      }
-      .experience-list article {
-        border-top: 1px solid var(--line);
-      }
-      .experience-list article:nth-child(1),
-      .experience-list article:nth-child(2) { border-top: 1px solid var(--line); }
+      transition: padding 0.35s var(--ease);
     }
     .experience-list h3 {
-      font-size: 0.98rem;
-      letter-spacing: 0.16em;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
+      margin-bottom: 0.4rem;
     }
     .experience-list p {
       margin: 0;
-      color: var(--silver);
+      color: var(--muted);
       font-weight: 300;
-      max-width: 28rem;
+      max-width: 36rem;
+    }
+    .num {
+      display: block;
+      font-family: var(--serif);
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      font-size: 0.72rem;
+      margin-bottom: 0.45rem;
+    }
+    @media (min-width: 800px) {
+      .experience-list {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 3.5rem;
+      }
+      .experience-list article:hover { padding-left: 0.4rem; }
     }
 
     .signatures {
       display: grid;
-      gap: 1.25rem;
+      gap: 0.9rem;
     }
-    @media (min-width: 720px) {
-      .signatures { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (min-width: 860px) {
+      .signatures { grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+      .signature.featured { grid-column: 1 / -1; }
     }
     .signature {
-      border: 1px solid var(--line-light);
-      padding: 2.25rem 1.75rem 2rem;
-      background: var(--white);
+      border: 1px solid rgba(154, 120, 64, 0.45);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 1.5rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
+    .signature::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.45s var(--ease);
+    }
+    .signature:hover::after,
+    .signature:focus-within::after { transform: scaleX(1); }
+    @media (hover: hover) {
+      .signature:hover {
+        transform: translateY(-6px);
+        border-color: var(--gold);
+        box-shadow: 0 16px 40px rgba(22, 20, 18, 0.08);
+      }
+    }
+    .signature:active { transform: scale(0.99); }
     .signature .label {
       font-size: 0.64rem;
-      letter-spacing: 0.26em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: #666;
-      margin: 0 0 0.85rem;
+      color: var(--gold-deep);
+      margin: 0 0 0.7rem;
     }
     .signature h3 {
-      font-size: clamp(1.2rem, 2.4vw, 1.5rem);
-      letter-spacing: 0.12em;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      margin-bottom: 1.1rem;
+      margin-bottom: 0.75rem;
     }
-    @media (min-width: 1080px) {
-      .signatures { grid-template-columns: repeat(3, 1fr); }
-    }
-    .signature .desc {
-      font-size: 0.92rem;
-      line-height: 1.6;
-      color: #444;
-      font-weight: 300;
-      margin: 0 0 1.25rem;
-    }
-    .signature .dur {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: #666;
-      margin: 0.4rem 0 1rem;
-    }
-    .signature { display: flex; flex-direction: column; }
-    .signature .btn { margin-top: auto; align-self: flex-start; }
-    .signature .price { margin-bottom: 1.5rem; }
-    .signature.featured {
-      grid-column: 1 / -1;
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-      padding: 2.75rem 2rem 2.5rem;
-    }
-    .signature.featured .label, .signature.featured .dur { color: var(--silver); }
-    .signature.featured .desc { color: #cfcfcf; max-width: 38rem; font-size: 1rem; }
-    .signature.featured h3 { font-size: clamp(1.4rem, 3vw, 2rem); }
-    .signature.featured .price { font-size: 2.5rem; }
-    .signature.featured .btn { background: var(--white); color: var(--black); border-color: var(--white); }
     .signature .price {
       font-family: var(--serif);
       font-size: 2rem;
-      letter-spacing: 0.08em;
-      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.35rem;
+    }
+    .signature .dur {
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-ink);
+      margin: 0 0 0.85rem;
+    }
+    .signature .desc {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      font-weight: 300;
+      color: #3f3a34;
+      margin: 0 0 1.25rem;
+    }
+    .signature .btn { margin-top: auto; align-self: flex-start; }
+    .signature.featured {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--gold);
+      padding: 1.75rem 1.35rem 1.6rem;
+    }
+    .signature.featured .label,
+    .signature.featured .dur { color: var(--gold); }
+    .signature.featured .desc { color: #d9d0c4; max-width: 40rem; }
+    .signature.featured .price { font-size: clamp(2.2rem, 5vw, 3rem); color: var(--gold); }
+    .signature.featured .btn { background: var(--gold); color: var(--black); border-color: var(--gold); }
+    .signature.featured .btn::before { background: var(--white); }
+    @media (min-width: 800px) {
+      .signature.featured {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) auto;
+        column-gap: 2rem;
+        align-items: end;
+        padding: 2.25rem 2rem;
+      }
+      .signature.featured .label,
+      .signature.featured h3,
+      .signature.featured .dur,
+      .signature.featured .desc { grid-column: 1; }
+      .signature.featured .price,
+      .signature.featured .btn { grid-column: 2; justify-self: end; text-align: right; }
+      .signature.featured .price { margin: 0; }
+      .signature.featured .btn { margin-top: 0.75rem; }
+      .signature.featured h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
     }
 
+    #menu { padding-top: 0; }
+    .menu-group + .menu-group { margin-top: 2.4rem; }
+    .menu-group-title {
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin: 0 0 0.35rem;
+    }
     .menu {
       list-style: none;
       margin: 0;
       padding: 0;
-      border-top: 1px solid var(--line-light);
     }
     .menu li {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 0.3rem 1rem;
-      padding: 1.15rem 0;
-      border-bottom: 1px solid var(--line-light);
+      gap: 0.2rem 1rem;
+      padding: 1rem 0.15rem;
+      border-bottom: 1px solid rgba(22, 20, 18, 0.12);
       align-items: baseline;
+      transition: background 0.3s var(--ease), padding 0.3s var(--ease);
+    }
+    .menu li:hover {
+      background: rgba(196, 163, 106, 0.1);
+      padding-left: 0.55rem;
+      padding-right: 0.55rem;
     }
     .svc-name {
       font-family: var(--serif);
       font-size: 0.98rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     .svc-price {
@@ -445,102 +646,181 @@
     }
     .svc-note {
       grid-column: 1 / -1;
-      font-size: 0.88rem;
-      color: #666;
-      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted-ink);
+      margin: 0.15rem 0 0;
       font-weight: 300;
     }
-    @media (min-width: 800px) {
+    .svc-note a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--gold);
+      font-family: var(--sans);
+    }
+    .svc-note a:hover, .svc-note a:focus-visible { color: var(--gold-deep); }
+    @media (min-width: 860px) {
       .menu {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        column-gap: 4.5rem;
-        border-top: 0;
+        column-gap: 3rem;
       }
-      .menu li:nth-child(1),
-      .menu li:nth-child(2) { border-top: 1px solid var(--line-light); }
     }
 
-    .menu-group + .menu-group { margin-top: 2.75rem; }
-    .menu-group-title {
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: #666;
-      margin: 0 0 0.75rem;
+    .carousel { position: relative; }
+    .track {
+      position: relative;
+      display: flex;
+      gap: 0.7rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 0.35rem 0 0.6rem;
+      -webkit-overflow-scrolling: touch;
     }
-    .menu-group .menu { border-top: 1px solid var(--line-light); }
+    .track::-webkit-scrollbar { display: none; }
+    .slide {
+      flex: 0 0 86%;
+      scroll-snap-align: start;
+      margin: 0;
+    }
     @media (min-width: 800px) {
-      .menu-group + .menu-group { margin-top: 3.25rem; }
-      .menu-group .menu { border-top: 0; }
+      .slide { flex-basis: calc((100% - 1.4rem) / 3); }
     }
-
-    .more-services {
-      margin-top: 2.75rem;
-      border-top: 1px solid var(--line-light);
-      padding-top: 0.4rem;
-    }
-    .more-services summary {
+    .shot {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: #111;
       cursor: pointer;
-      list-style: none;
-      font-family: var(--serif);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-size: 0.82rem;
-      padding: 1.15rem 0;
+      overflow: hidden;
+      position: relative;
     }
-    .more-services summary::-webkit-details-marker { display: none; }
-    .more-services summary::after {
-      content: " +";
-      float: right;
-      font-family: var(--sans);
-      letter-spacing: 0;
-    }
-    .more-services[open] summary::after { content: " –"; }
-    .more-services summary:focus-visible {
-      outline: 2px solid var(--black);
-      outline-offset: 4px;
-    }
-    .more-services .menu { border-top: 1px solid var(--line-light); }
-    @media (min-width: 800px) {
-      .more-services .menu { border-top: 0; }
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
-    }
-    @media (min-width: 800px) {
-      .gallery { grid-template-columns: repeat(3, 1fr); gap: 0.85rem; }
-    }
-    .gallery figure { margin: 0; }
-    .gallery img {
+    .shot img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      filter: grayscale(1);
+      transition: transform 0.7s var(--ease);
     }
-    .sr-only, .gallery figcaption {
+    @media (hover: hover) {
+      .shot:hover img { transform: scale(1.045); }
+    }
+    .shot::after {
+      content: "";
       position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
+      inset: 0;
+      border: 1px solid rgba(196, 163, 106, 0);
+      transition: border-color 0.35s var(--ease);
+      pointer-events: none;
+    }
+    .shot:hover::after, .shot:focus-visible::after { border-color: var(--gold); }
+    .slide figcaption {
+      margin-top: 0.55rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .carousel-ui {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+    .carousel-ui button[data-dir] {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer;
+      font-size: 1.15rem;
+      line-height: 1;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .carousel-ui button[data-dir]:hover,
+    .carousel-ui button[data-dir]:focus-visible {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .dots { display: flex; gap: 0.4rem; align-items: center; }
+    .dots button {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(196, 163, 106, 0.35);
+      cursor: pointer;
+      transition: width 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .dots button[aria-selected="true"] {
+      width: 1.4rem;
+      background: var(--gold);
     }
 
-    .split {
-      display: grid;
-      gap: 3rem;
+    .lightbox {
+      border: 1px solid var(--line);
+      padding: 0;
+      background: var(--black);
+      color: var(--white);
+      width: min(92vw, 520px);
+      max-height: 92vh;
     }
+    .lightbox::backdrop { background: rgba(0, 0, 0, 0.84); }
+    .lightbox[open] { display: flex; flex-direction: column; }
+    .lightbox img {
+      width: 100%;
+      max-height: 74vh;
+      object-fit: contain;
+      background: #000;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.85rem 0.9rem;
+    }
+    .lightbox-bar p {
+      margin: 0;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lightbox-close, .lightbox-nav {
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .lightbox-close:hover, .lightbox-nav:hover,
+    .lightbox-close:focus-visible, .lightbox-nav:focus-visible {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .split { display: grid; gap: 2.5rem; }
     @media (min-width: 800px) {
-      .split { grid-template-columns: 1.05fr 0.95fr; gap: 5rem; align-items: start; }
+      .split { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; align-items: start; }
     }
     .addr {
       font-style: normal;
       font-size: 1.05rem;
-      line-height: 1.8;
+      line-height: 1.75;
       font-weight: 300;
     }
     .addr strong {
@@ -549,48 +829,61 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       display: block;
-      font-size: 1.02rem;
-      margin-bottom: 0.45rem;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
     }
     .hours {
       width: 100%;
       border-collapse: collapse;
-      margin: 0.35rem 0 2rem;
+      margin: 0.25rem 0 1.6rem;
     }
     .hours th, .hours td {
       text-align: left;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid var(--line-light);
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(22, 20, 18, 0.12);
       font-weight: 400;
     }
-    .hours th { font-weight: 500; padding-right: 1.5rem; }
+    .hours th { font-weight: 500; padding-right: 1.25rem; }
     .subhead {
       font-family: var(--serif);
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      font-size: 0.84rem;
-      margin: 0 0 0.7rem;
+      font-size: 0.82rem;
+      margin: 0 0 0.65rem;
+    }
+    .quiet { margin: 0; color: var(--muted-ink); font-weight: 300; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
     }
 
+    .closer { display: grid; gap: 1rem; }
+    @media (min-width: 800px) {
+      .closer { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
     .panel {
       border: 1px solid var(--line);
-      padding: 2.5rem 1.75rem;
+      padding: 1.75rem 1.35rem 1.6rem;
+      transition: border-color 0.35s var(--ease), transform 0.35s var(--ease);
     }
-    .panel p { color: var(--silver); margin: 0 0 1.6rem; font-weight: 300; }
-    .todo {
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0.8rem 0 0;
+    @media (hover: hover) {
+      .panel:hover { border-color: var(--gold); transform: translateY(-4px); }
     }
+    .panel p { color: var(--muted); margin: 0 0 1.35rem; font-weight: 300; }
+    .panel .section-title { font-size: clamp(1.35rem, 3vw, 1.8rem); }
 
     footer {
       border-top: 1px solid var(--line);
-      padding: 3rem 0 3.5rem;
-      font-size: 0.88rem;
+      padding: 2.75rem 0 calc(2.75rem + 4.5rem);
+      font-size: 0.9rem;
       color: var(--muted);
       font-weight: 300;
+    }
+    @media (min-width: 768px) {
+      footer { padding-bottom: 2.75rem; }
     }
     .foot {
       display: flex;
@@ -607,23 +900,47 @@
       text-decoration: none;
       margin-bottom: 0.7rem;
     }
-    .foot-brand img { width: 2.2rem; height: 2.2rem; }
+    .foot-brand img { width: 2.15rem; height: 2.15rem; }
     .foot-brand span {
       font-family: var(--serif);
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
+    .foot p { margin: 0.35rem 0; }
+    .foot a[href^="sms:"] { color: var(--white); }
     .foot-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem 1.4rem;
+      gap: 0.85rem 1.3rem;
       list-style: none;
       margin: 0;
       padding: 0;
     }
-    .foot-links a { text-decoration: none; color: var(--silver); }
+    .foot-links a { text-decoration: none; color: var(--muted); }
     .foot-links a:hover, .foot-links a:focus-visible { color: var(--white); }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(1.1rem);
+      animation: rise 0.8s var(--ease) forwards;
+      animation-play-state: paused;
+    }
+    .reveal.is-in { animation-play-state: running; }
+    @keyframes rise {
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .js .reveal { opacity: 1; transform: none; }
+      .js .book-bar { transform: none; }
+      .track { scroll-behavior: auto; }
+    }
   </style>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18619270904"></script>
@@ -646,17 +963,19 @@
 
   <header class="site-header">
     <div class="wrap inner">
-      <a class="brand" href="#top">
-        <img src="assets/tb-mark-white.svg" width="80" height="80" alt="Top Barber Studio">
+      <a class="brand" href="#top" aria-label="Top Barber Studio">
+        <img src="assets/tb-mark-white.svg" width="80" height="80" alt="">
         <span>Top Barber Studio</span>
       </a>
-      <nav aria-label="Primary">
-        <ul class="nav">
-          <li><a href="#experience">The Studio</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#location">Location</a></li>
-        </ul>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="when-closed">Menu</span>
+        <span class="when-open">Close</span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="#experience">The Studio</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Location</a>
       </nav>
       <a class="btn btn-solid btn-header" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
     </div>
@@ -664,43 +983,57 @@
 
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
-      <div>
-        <img class="hero-logo" src="assets/tb-mark-white.svg" width="1000" height="1000" alt="">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <h1>
+          <img class="hero-mark" src="assets/tb-mark-white.svg" width="1000" height="1000" alt="" fetchpriority="high">
+          <span class="wordmark-slot">
+            <img class="wordmark" src="assets/wordmark-white.svg" width="1570" height="100" alt="Top Barber Studio">
+          </span>
+        </h1>
+        <div class="gold-rule" aria-hidden="true"></div>
         <p class="eyebrow">Flagler Village · Downtown Fort Lauderdale</p>
-        <h1>Top Barber Studio</h1>
-        <p class="tagline">A private, one-chair grooming studio. By appointment &middot; Limited same-day availability.<br>Text <a href="sms:+17867705641">786.770.5641</a> for same-day appointments.</p>
-        <a class="btn" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
+        <p class="deck">A private, one-chair grooming studio. An hour that's yours, then you get on with the day.</p>
+        <p class="tagline">By appointment &middot; Limited same-day availability.<br>Text <a href="sms:+17867705641">786.770.5641</a> for <span class="nowrap">same-day appointments.</span></p>
+        <a class="btn btn-solid" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
         <p class="where">Salon Lofts Flagler Village · Loft 12</p>
       </div>
     </section>
 
     <section id="experience" aria-labelledby="experience-title">
       <div class="wrap">
+        <div class="band-rule" aria-hidden="true"></div>
         <p class="kicker">The Studio</p>
-        <h2 class="section-title" id="experience-title">The Experience</h2>
-        <p class="lede">An unhurried appointment in a private loft — reserved for professionals who value a considered grooming experience.</p>
+        <h2 class="section-title reveal" id="experience-title">The Experience</h2>
+        <p class="lede reveal">An unhurried appointment in a private loft — reserved for professionals who value a considered grooming experience. You get the time. You leave looking like you meant to.</p>
         <div class="experience-list">
-          <article>
+          <article class="reveal">
+            <span class="num" aria-hidden="true">01</span>
             <h3>A private one-chair studio</h3>
             <p>A single chair in a private loft at Salon Lofts Flagler Village. The appointment is yours alone.</p>
           </article>
-          <article>
+          <article class="reveal">
+            <span class="num" aria-hidden="true">02</span>
             <h3>By appointment &middot; Limited same-day availability</h3>
             <p>Visits are scheduled in advance, so the studio remains quiet and the service unhurried. Text <a href="sms:+17867705641">786.770.5641</a> for same-day appointments.</p>
           </article>
-          <article>
+          <article class="reveal">
+            <span class="num" aria-hidden="true">03</span>
             <h3>Hot-towel shaves</h3>
             <p>A royal shave with a hot towel and steamer, or a haircut and shave together.</p>
           </article>
-          <article>
+          <article class="reveal">
+            <span class="num" aria-hidden="true">04</span>
             <h3>Unhurried service</h3>
             <p>Time is set aside for precise work — a clean scissor cut, a classic taper, or a finished shave.</p>
           </article>
-          <article>
+          <article class="reveal">
+            <span class="num" aria-hidden="true">05</span>
             <h3>Complimentary drinks</h3>
             <p>Complimentary non-alcoholic drinks are offered during the appointment.</p>
           </article>
-          <article>
+          <article class="reveal">
+            <span class="num" aria-hidden="true">06</span>
             <h3>Arriving is simple</h3>
             <p>In Flagler Village, downtown Fort Lauderdale. Paid street parking is available out front, plus a garage nearby.</p>
           </article>
@@ -710,11 +1043,12 @@
 
     <section class="on-light" id="services" aria-labelledby="services-title">
       <div class="wrap">
+        <div class="band-rule" aria-hidden="true"></div>
         <p class="kicker">The Chair</p>
-        <h2 class="section-title" id="services-title">Signature Services</h2>
-        <p class="lede">Four appointments reserved for a complete, first-class visit.</p>
+        <h2 class="section-title reveal" id="services-title">Signature Services</h2>
+        <p class="lede reveal">Four appointments reserved for a complete, first-class visit. Pick the hour. Walk out finished.</p>
         <div class="signatures">
-          <article class="signature featured">
+          <article class="signature featured reveal">
             <p class="label">Featured &middot; Our Top Service</p>
             <h3>The Top Barber Experience</h3>
             <p class="price">$200</p>
@@ -722,7 +1056,7 @@
             <p class="desc">Our top service, 2 hours: a haircut, your choice of a beard trim or a hot-towel shave, ear and nose waxing, a black mask, and The Facial Experience. By appointment.</p>
             <a class="btn" href="https://app.salonlofts.com/top_barber/schedule/service/663188">Book Now</a>
           </article>
-          <article class="signature">
+          <article class="signature reveal">
             <p class="label">Signature</p>
             <h3>The Executive Experience</h3>
             <p class="price">$115</p>
@@ -730,13 +1064,13 @@
             <p class="desc">A 75-minute full grooming visit: a haircut, your choice of a beard trim or a hot-towel shave, ear and nose waxing, and a black mask. By appointment.</p>
             <a class="btn btn-dark" href="https://app.salonlofts.com/top_barber/schedule/service/662879">Book Now</a>
           </article>
-          <article class="signature">
+          <article class="signature reveal">
             <p class="label">Signature</p>
             <h3>Haircut + Shave</h3>
             <p class="price">$90</p>
             <a class="btn btn-dark" href="https://app.salonlofts.com/top_barber/schedule/service/662877">Book Now</a>
           </article>
-          <article class="signature">
+          <article class="signature reveal">
             <p class="label">Signature</p>
             <h3>The Facial Experience</h3>
             <p class="price">$100</p>
@@ -748,10 +1082,10 @@
       </div>
     </section>
 
-    <section class="on-light" id="menu" aria-labelledby="menu-title" style="padding-top:0;">
+    <section class="on-light" id="menu" aria-labelledby="menu-title">
       <div class="wrap">
-        <h2 class="section-title" id="menu-title">Services</h2>
-        <p class="lede">A complete menu, priced clearly.</p>
+        <h2 class="section-title reveal" id="menu-title">Services</h2>
+        <p class="lede reveal">A complete menu, priced clearly.</p>
         <div class="menu-group" role="group" aria-labelledby="menu-group-1">
           <h3 class="menu-group-title" id="menu-group-1">Haircuts</h3>
           <ul class="menu">
@@ -838,41 +1172,72 @@
 
     <section id="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
+        <div class="band-rule" aria-hidden="true"></div>
         <p class="kicker">The Work</p>
-        <h2 class="section-title" id="gallery-title">Gallery</h2>
-        <p class="lede">A selection of clean, considered cuts from the chair.</p>
-        <div class="gallery">
-          <figure>
-            <img src="assets/gallery-01.jpg" width="900" height="1125" alt="A polished slicked-back cut and sculpted beard">
-            <figcaption>Slicked-back cut and beard</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/gallery-02.jpg" width="900" height="1125" alt="A clean tapered haircut, shown in profile">
-            <figcaption>Clean tapered cut</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/gallery-03.jpg" width="900" height="1125" alt="A classic fade and beard, shown in profile">
-            <figcaption>Classic fade and beard</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/gallery-04.jpg" width="900" height="1125" alt="A clean scissor cut with a refined taper">
-            <figcaption>Scissor cut and taper</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/gallery-05.jpg" width="900" height="1125" alt="A short textured cut and full beard">
-            <figcaption>Textured cut and beard</figcaption>
-          </figure>
-          <figure>
-            <img src="assets/gallery-06.jpg" width="900" height="1125" alt="A waves haircut with a hard part and beard">
-            <figcaption>Waves and beard</figcaption>
-          </figure>
+        <h2 class="section-title reveal" id="gallery-title">Gallery</h2>
+        <p class="lede reveal">A selection of clean, considered cuts from the chair. Swipe, or tap a photo to look closer.</p>
+        <div class="carousel" data-carousel>
+          <div class="track" tabindex="0" aria-label="Cut photos, swipe or use the arrow keys">
+            <figure class="slide">
+              <button class="shot" type="button" data-full="assets/gallery-01.jpg" data-caption="Slicked-back cut and beard">
+                <img src="assets/gallery-01.jpg" width="900" height="1125" alt="A polished slicked-back cut and sculpted beard">
+              </button>
+              <figcaption>Slicked-back cut and beard</figcaption>
+            </figure>
+            <figure class="slide">
+              <button class="shot" type="button" data-full="assets/gallery-02.jpg" data-caption="Clean tapered cut">
+                <img src="assets/gallery-02.jpg" width="900" height="1125" alt="A clean tapered haircut, shown in profile" loading="lazy">
+              </button>
+              <figcaption>Clean tapered cut</figcaption>
+            </figure>
+            <figure class="slide">
+              <button class="shot" type="button" data-full="assets/gallery-03.jpg" data-caption="Classic fade and beard">
+                <img src="assets/gallery-03.jpg" width="900" height="1125" alt="A classic fade and beard, shown in profile" loading="lazy">
+              </button>
+              <figcaption>Classic fade and beard</figcaption>
+            </figure>
+            <figure class="slide">
+              <button class="shot" type="button" data-full="assets/gallery-04.jpg" data-caption="Scissor cut and taper">
+                <img src="assets/gallery-04.jpg" width="900" height="1125" alt="A clean scissor cut with a refined taper" loading="lazy">
+              </button>
+              <figcaption>Scissor cut and taper</figcaption>
+            </figure>
+            <figure class="slide">
+              <button class="shot" type="button" data-full="assets/gallery-05.jpg" data-caption="Textured cut and beard">
+                <img src="assets/gallery-05.jpg" width="900" height="1125" alt="A short textured cut and full beard" loading="lazy">
+              </button>
+              <figcaption>Textured cut and beard</figcaption>
+            </figure>
+            <figure class="slide">
+              <button class="shot" type="button" data-full="assets/gallery-06.jpg" data-caption="Waves and beard">
+                <img src="assets/gallery-06.jpg" width="900" height="1125" alt="A waves haircut with a hard part and beard" loading="lazy">
+              </button>
+              <figcaption>Waves and beard</figcaption>
+            </figure>
+          </div>
+          <div class="carousel-ui">
+            <button type="button" data-dir="-1" aria-label="Previous photo">&#8592;</button>
+            <div class="dots" role="tablist" aria-label="Choose a photo"></div>
+            <button type="button" data-dir="1" aria-label="Next photo">&#8594;</button>
+          </div>
         </div>
       </div>
     </section>
 
+    <dialog class="lightbox" aria-label="Larger photo">
+      <img alt="" width="900" height="1125">
+      <div class="lightbox-bar">
+        <button class="lightbox-nav" type="button" data-dir="-1" aria-label="Previous photo">&#8592;</button>
+        <p></p>
+        <button class="lightbox-nav" type="button" data-dir="1" aria-label="Next photo">&#8594;</button>
+        <button class="lightbox-close" type="button" aria-label="Close photo">&#10005;</button>
+      </div>
+    </dialog>
+
     <section class="on-light" id="location" aria-labelledby="location-title">
       <div class="wrap split">
         <div>
+          <div class="band-rule" aria-hidden="true"></div>
           <p class="kicker">Flagler Village</p>
           <h2 class="section-title" id="location-title">Location</h2>
           <address class="addr">
@@ -881,7 +1246,7 @@
             540 N Andrews Ave<br>
             Fort Lauderdale, FL 33301
           </address>
-          <p style="margin: 1.4rem 0 0;">
+          <p style="margin: 1.35rem 0 0;">
             <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Salon+Lofts+Flagler+Village+540+N+Andrews+Ave+Fort+Lauderdale+FL+33301">Get directions</a>
           </p>
         </div>
@@ -896,25 +1261,20 @@
             </tbody>
           </table>
           <h3 class="subhead">Parking</h3>
-          <p style="margin:0;color:#4a4a4a;font-weight:300;">Paid street parking is available out front, plus a garage nearby.</p>
+          <p class="quiet">Paid street parking is available out front, plus a garage nearby.</p>
         </div>
       </div>
     </section>
 
     <section id="reviews" aria-labelledby="reviews-title">
-      <div class="wrap">
-        <div class="panel">
+      <div class="wrap closer">
+        <div class="panel reveal">
           <p class="kicker">After the Appointment</p>
           <h2 class="section-title" id="reviews-title">Reviews</h2>
           <p>If the visit met the standard you expect, a Google review helps other professionals find the studio.</p>
           <a class="btn" href="https://g.page/r/Ce6fLw4GZ2uSEAI/review">Leave a Google review</a>
         </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="instagram-title" style="padding-top:0;">
-      <div class="wrap">
-        <div class="panel">
+        <div class="panel reveal">
           <p class="kicker">Social</p>
           <h2 class="section-title" id="instagram-title">Instagram</h2>
           <p>Follow the studio on Instagram.</p>
@@ -932,6 +1292,8 @@
           <span>Top Barber Studio</span>
         </a>
         <p>Salon Lofts Flagler Village, Loft 12<br>540 N Andrews Ave, Fort Lauderdale, FL 33301</p>
+        <p><a href="sms:+17867705641">786.770.5641</a></p>
+        <p>By appointment &middot; Limited same-day availability</p>
         <p>© 2026 Top Barber Studio</p>
       </div>
       <ul class="foot-links">
@@ -945,13 +1307,165 @@
     </div>
   </footer>
 
-  <div class="book-bar">
+  <div class="book-bar" aria-label="Book an appointment">
     <a class="btn btn-solid" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
   </div>
   <script>
     /* INSTAGRAM: change this one line to swap the account everywhere on the page. */
     const INSTAGRAM_URL = "https://instagram.com/official.topbarber";
-    document.querySelectorAll("[data-instagram]").forEach(a => a.href = INSTAGRAM_URL);
+    document.querySelectorAll("[data-instagram]").forEach(a => { a.href = INSTAGRAM_URL; });
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const header = document.querySelector(".site-header");
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const nav = document.querySelector(".nav");
+    const navToggle = document.querySelector(".nav-toggle");
+    navToggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    nav.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    const reveals = [...document.querySelectorAll(".reveal")];
+    const showReveals = () => {
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-in");
+      });
+    };
+    if (reduce) {
+      reveals.forEach(el => el.classList.add("is-in"));
+    } else {
+      showReveals();
+      window.addEventListener("scroll", showReveals, { passive: true });
+      window.addEventListener("resize", showReveals);
+    }
+
+    const bar = document.querySelector(".book-bar");
+    const heroCta = document.querySelector(".hero .btn");
+    const setBar = (show) => {
+      bar.classList.toggle("is-on", show);
+      bar.setAttribute("aria-hidden", show ? "false" : "true");
+      if ("inert" in bar) bar.inert = !show;
+    };
+    if (window.matchMedia("(max-width: 767px)").matches && "IntersectionObserver" in window) {
+      setBar(false);
+      const barIo = new IntersectionObserver(([entry]) => {
+        setBar(!entry.isIntersecting);
+      }, { threshold: 0.15 });
+      barIo.observe(heroCta);
+    } else {
+      setBar(true);
+    }
+
+    const carousel = document.querySelector("[data-carousel]");
+    const track = carousel.querySelector(".track");
+    const slides = [...track.querySelectorAll(".slide")];
+    const dots = carousel.querySelector(".dots");
+    let active = 0;
+
+    slides.forEach((slide, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", "Photo " + (i + 1) + " of " + slides.length);
+      dot.addEventListener("click", () => go(i));
+      dots.appendChild(dot);
+    });
+
+    function go(n) {
+      active = (n + slides.length) % slides.length;
+      const slide = slides[active];
+      const left = slide.offsetLeft - slides[0].offsetLeft;
+      track.scrollTo({ left: Math.max(0, left), behavior: reduce ? "auto" : "smooth" });
+      paint();
+    }
+    function paint() {
+      [...dots.children].forEach((dot, i) => {
+        dot.setAttribute("aria-selected", i === active ? "true" : "false");
+      });
+    }
+    function nearest() {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDist = Infinity;
+      slides.forEach((slide, i) => {
+        const center = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(center - mid);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = i;
+        }
+      });
+      active = best;
+      paint();
+    }
+    carousel.querySelectorAll("[data-dir]").forEach(btn => {
+      btn.addEventListener("click", () => go(active + Number(btn.dataset.dir)));
+    });
+    let scrollTick = false;
+    track.addEventListener("scroll", () => {
+      if (scrollTick) return;
+      scrollTick = true;
+      window.requestAnimationFrame(() => {
+        nearest();
+        scrollTick = false;
+      });
+    }, { passive: true });
+    track.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") { event.preventDefault(); go(active + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); go(active - 1); }
+    });
+    paint();
+
+    const dialog = document.querySelector(".lightbox");
+    const dialogImg = dialog.querySelector("img");
+    const dialogCaption = dialog.querySelector(".lightbox-bar p");
+    let lightIndex = 0;
+    const shots = [...document.querySelectorAll(".shot")];
+
+    function openPhoto(index) {
+      lightIndex = (index + shots.length) % shots.length;
+      const shot = shots[lightIndex];
+      dialogImg.src = shot.dataset.full;
+      dialogImg.alt = shot.querySelector("img").alt;
+      dialogCaption.textContent = shot.dataset.caption;
+      if (typeof dialog.showModal === "function" && !dialog.open) dialog.showModal();
+    }
+    shots.forEach((shot, i) => {
+      shot.addEventListener("click", () => openPhoto(i));
+    });
+    dialog.querySelector(".lightbox-close").addEventListener("click", () => dialog.close());
+    dialog.querySelectorAll(".lightbox-nav").forEach(btn => {
+      btn.addEventListener("click", () => openPhoto(lightIndex + Number(btn.dataset.dir)));
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => {
+      const current = shots[lightIndex];
+      if (current) current.focus();
+    });
+
+    let touchX = null;
+    dialog.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("button")) return;
+      touchX = event.clientX;
+    });
+    dialog.addEventListener("pointerup", (event) => {
+      if (touchX == null) return;
+      const dx = event.clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 40) return;
+      openPhoto(lightIndex + (dx < 0 ? 1 : -1));
+    });
   </script>
 </body>
 </html>
