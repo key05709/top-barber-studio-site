@@ -18,9 +18,12 @@
   <link rel="icon" href="assets/tb-mark-black.svg" media="(prefers-color-scheme: light)">
   <link rel="icon" href="assets/tb-mark-white.svg" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="assets/tb-mark-white.svg" as="image">
+  <link rel="preload" href="assets/gallery-01.jpg" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" as="style">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet"></noscript>
   <script>document.documentElement.classList.add("js");</script>
   <script type="application/ld+json">
   {
@@ -441,7 +444,8 @@
       font-size: 0.98rem;
     }
     .nowrap { white-space: nowrap; }
-    a[href^="sms:"] {
+    a[href^="sms:"],
+    a[href^="tel:"] {
       color: var(--white);
       text-decoration: none;
       border-bottom: 1px solid var(--gold);
@@ -450,10 +454,24 @@
       letter-spacing: 0.04em;
       font-weight: 500;
     }
-    .on-light a[href^="sms:"] { color: var(--ink); }
-    .tagline a[href^="sms:"] {
+    .on-light a[href^="sms:"],
+    .on-light a[href^="tel:"] { color: var(--ink); }
+    .tagline a[href^="sms:"],
+    .tagline a[href^="tel:"] {
       font-size: 1.08em;
       letter-spacing: 0.06em;
+    }
+    .phone-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 0.85rem;
+      margin-top: 0.45rem;
+    }
+    .phone-actions a {
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
     }
     .hero .btn { min-width: min(16rem, 100%); margin-top: 1.75rem; }
     .where {
@@ -462,6 +480,22 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
+    }
+    @media (max-width: 767px) {
+      .hero {
+        min-height: 0;
+        align-items: flex-start;
+        padding: 1.35rem var(--pad) 1.45rem;
+      }
+      .hero-mark {
+        width: min(6.1rem, 28vw);
+        margin-bottom: 0.5rem;
+      }
+      .gold-rule { margin: 0.65rem auto 0.75rem; }
+      .deck { font-size: 0.98rem; }
+      .tagline { margin-top: 0.55rem; font-size: 0.9rem; }
+      .hero .btn { margin-top: 0.9rem; }
+      .where { margin-top: 0.65rem; }
     }
 
     section { padding: 4.5rem 0; scroll-margin-top: calc(var(--header) + 0.5rem); }
@@ -612,7 +646,7 @@
       .signature.featured h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
     }
 
-    #menu { padding-top: 0; }
+    .signature-rest { margin-top: 0.9rem; }
     .menu-group + .menu-group { margin-top: 2.4rem; }
     .menu-group-title {
       font-family: var(--serif);
@@ -918,7 +952,8 @@
       font-size: 0.74rem;
     }
     .foot p { margin: 0.35rem 0; }
-    .foot a[href^="sms:"] { color: var(--white); }
+    .foot a[href^="sms:"],
+    .foot a[href^="tel:"] { color: var(--white); }
     .foot-links {
       display: flex;
       flex-wrap: wrap;
@@ -939,6 +974,98 @@
     .reveal.is-in { animation-play-state: running; }
     @keyframes rise {
       to { opacity: 1; transform: none; }
+    }
+
+    .haircut-picks {
+      margin: 1.15rem 0 0.35rem;
+      border: 1px solid rgba(154, 120, 64, 0.45);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 1.15rem 1.15rem 0.35rem;
+    }
+    .haircut-picks h3 {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin: 0 0 0.2rem;
+    }
+    .haircut-picks .lede {
+      margin: 0 0 0.35rem;
+      font-size: 0.92rem;
+    }
+    .cut-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .cut-list li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 0.45rem 0.7rem;
+      align-items: center;
+      padding: 0.7rem 0;
+      border-top: 1px solid rgba(22, 20, 18, 0.12);
+    }
+    .cut-list .svc-name { display: block; }
+    .cut-meta { display: contents; }
+    .cut-list .svc-price { justify-self: end; }
+    .cut-list .btn {
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      font-size: 0.64rem;
+    }
+    @media (max-width: 767px) {
+      #services { padding-top: 0.85rem; padding-bottom: 2.2rem; }
+      #services .kicker { margin-bottom: 0.45rem; }
+      #services .section-title { font-size: 1.35rem; margin-bottom: 0.7rem; }
+      #services > .wrap > .lede { display: none; }
+      .signature.featured h3 { font-size: 1.05rem; }
+      .signature.featured { padding: 1.1rem 1.05rem 1.05rem; }
+      .signature.featured h3 { margin-bottom: 0.35rem; }
+      .signature.featured .price { margin-bottom: 0.2rem; }
+      .signature.featured .desc { margin-bottom: 0.85rem; font-size: 0.9rem; }
+      .haircut-picks { margin-top: 0.85rem; padding: 0.95rem 0.95rem 0.2rem; }
+      .haircut-picks .lede { display: none; }
+      .review-strip { padding-bottom: 5.4rem; }
+    }
+
+    .review-strip {
+      background: var(--black);
+      color: var(--white);
+      padding: 2.1rem 0 2.3rem;
+    }
+    .review-strip .kicker { margin-bottom: 0.55rem; }
+    .review-strip h2 {
+      font-size: clamp(1.25rem, 3.4vw, 1.8rem);
+      text-transform: uppercase;
+      margin-bottom: 1.15rem;
+    }
+    .review-quotes {
+      display: grid;
+      gap: 0.85rem;
+    }
+    @media (min-width: 800px) {
+      .review-quotes { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
+    .review-quotes blockquote {
+      margin: 0;
+      padding: 1rem 1.05rem 0.95rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .review-quotes p {
+      margin: 0 0 0.7rem;
+      font-weight: 300;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .review-quotes cite {
+      font-style: normal;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1064,12 +1191,12 @@
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
       <div class="hero-slides" aria-hidden="true">
-        <img class="is-on" src="assets/gallery-01.jpg" width="900" height="1125" alt="" fetchpriority="high">
-        <img src="assets/gallery-02.jpg" width="900" height="1125" alt="">
-        <img src="assets/gallery-03.jpg" width="900" height="1125" alt="">
-        <img src="assets/gallery-04.jpg" width="900" height="1125" alt="">
-        <img src="assets/gallery-05.jpg" width="900" height="1125" alt="">
-        <img src="assets/gallery-06.jpg" width="900" height="1125" alt="">
+        <img class="is-on" src="assets/gallery-01.jpg" width="900" height="1125" alt="" fetchpriority="high" decoding="async">
+        <img data-src="assets/gallery-02.jpg" width="900" height="1125" alt="" decoding="async">
+        <img data-src="assets/gallery-03.jpg" width="900" height="1125" alt="" decoding="async">
+        <img data-src="assets/gallery-04.jpg" width="900" height="1125" alt="" decoding="async">
+        <img data-src="assets/gallery-05.jpg" width="900" height="1125" alt="" decoding="async">
+        <img data-src="assets/gallery-06.jpg" width="900" height="1125" alt="" decoding="async">
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner">
@@ -1082,22 +1209,9 @@
         <div class="gold-rule" aria-hidden="true"></div>
         <p class="eyebrow">Flagler Village · Downtown Fort Lauderdale</p>
         <p class="deck">A private, one-chair grooming studio. An hour that's yours, then you get on with the day.</p>
-        <p class="tagline">By appointment &middot; Limited same-day availability.<br>Text <a href="sms:+17867705641">786.770.5641</a> for <span class="nowrap">same-day appointments.</span></p>
+        <p class="tagline">By appointment &middot; Limited same-day availability.<br>Call or text <a href="tel:+17867705641">786.770.5641</a> for <span class="nowrap">same-day appointments.</span><br><span class="phone-actions"><a href="tel:+17867705641">Call</a><a href="sms:+17867705641">Text</a></span></p>
         <a class="btn btn-solid btn-book" href="https://app.salonlofts.com/top_barber/schedule">Book Now</a>
         <p class="where">Salon Lofts Flagler Village · Loft 12</p>
-      </div>
-    </section>
-
-    <section id="experience" aria-labelledby="experience-title">
-      <div class="wrap">
-        <div class="band-rule" aria-hidden="true"></div>
-        <p class="kicker">The Studio</p>
-        <h2 class="section-title reveal" id="experience-title">The Experience</h2>
-        <ul class="punch">
-          <li class="reveal">Private one-chair loft, so it's just you.</li>
-          <li class="reveal">Hot towels, drinks, no rush.</li>
-          <li class="reveal">Book ahead, or text <a href="sms:+17867705641">786.770.5641</a> for same-day.</li>
-        </ul>
       </div>
     </section>
 
@@ -1106,16 +1220,52 @@
         <div class="band-rule" aria-hidden="true"></div>
         <p class="kicker">The Chair</p>
         <h2 class="section-title reveal" id="services-title">Signature Services</h2>
-        <p class="lede reveal">Four appointments reserved for a complete, first-class visit. Pick the hour. Walk out finished.</p>
+        <p class="lede reveal">The premium visit, then the haircuts. Pick the hour. Walk out finished.</p>
         <div class="signatures">
           <article class="signature featured reveal">
-            <p class="label">Featured &middot; Our Top Service</p>
+            <p class="label">Premium &middot; Our Top Service</p>
             <h3>The Top Barber Experience</h3>
             <p class="price">$200</p>
             <p class="dur">2 hours (120 min) &middot; By appointment</p>
             <p class="desc">Our top service, 2 hours: a haircut, your choice of a beard trim or a hot-towel shave, ear and nose waxing, a black mask, and The Facial Experience. By appointment.</p>
             <a class="btn btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/663188">Book Now</a>
           </article>
+        </div>
+        <div class="haircut-picks reveal" id="haircuts">
+          <h3>Haircuts</h3>
+          <p class="lede">Pick the cut. Book the chair.</p>
+          <ul class="cut-list">
+            <li>
+              <span class="svc-name">Layered Scissor Cut</span>
+              <div class="cut-meta">
+                <span class="svc-price">$70</span>
+                <a class="btn btn-dark btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/662872">Book</a>
+              </div>
+            </li>
+            <li>
+              <span class="svc-name">Skin Fade</span>
+              <div class="cut-meta">
+                <span class="svc-price">$58</span>
+                <a class="btn btn-dark btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/662870">Book</a>
+              </div>
+            </li>
+            <li>
+              <span class="svc-name">Classic Cut</span>
+              <div class="cut-meta">
+                <span class="svc-price">$53</span>
+                <a class="btn btn-dark btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/662868">Book</a>
+              </div>
+            </li>
+            <li>
+              <span class="svc-name">Kids Cut</span>
+              <div class="cut-meta">
+                <span class="svc-price">$45</span>
+                <a class="btn btn-dark btn-book" href="https://app.salonlofts.com/top_barber/schedule/service/662869">Book</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="signatures signature-rest">
           <article class="signature reveal">
             <p class="label">Signature</p>
             <h3>The Executive Experience</h3>
@@ -1142,6 +1292,44 @@
       </div>
     </section>
 
+    <section class="review-strip" id="guest-reviews" aria-labelledby="guest-reviews-title">
+      <div class="wrap">
+        <p class="kicker">Google reviews</p>
+        <h2 id="guest-reviews-title">From the chair</h2>
+        <div class="review-quotes">
+          <blockquote>
+            <p>"Kyshaun does a great job every time. I've been going to him for the past year."</p>
+            <cite>Sam M.</cite>
+          </blockquote>
+          <blockquote>
+            <p>"Place is great. Been using Kyshaun and his cuts are fantastic."</p>
+            <cite>Derek P.</cite>
+          </blockquote>
+          <blockquote>
+            <p>"Best barbershop in town 🔥"</p>
+            <cite>Mouad M.</cite>
+          </blockquote>
+          <blockquote>
+            <p>"Excellent service!"</p>
+            <cite>Joe B.</cite>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="band-rule" aria-hidden="true"></div>
+        <p class="kicker">The Studio</p>
+        <h2 class="section-title reveal" id="experience-title">The Experience</h2>
+        <ul class="punch">
+          <li class="reveal">Private one-chair loft, so it's just you.</li>
+          <li class="reveal">Hot towels, drinks, no rush.</li>
+          <li class="reveal">Book ahead, or <a href="tel:+17867705641">call</a> or <a href="sms:+17867705641">text 786.770.5641</a> for same-day.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="on-light" id="menu" aria-labelledby="menu-title">
       <div class="wrap">
         <h2 class="section-title reveal" id="menu-title">Services</h2>
@@ -1152,18 +1340,22 @@
             <li>
               <span class="svc-name">Layered Scissor Cut</span>
               <span class="svc-price">$70</span>
+              <p class="svc-note"><a href="https://app.salonlofts.com/top_barber/schedule/service/662872">Book</a></p>
             </li>
             <li>
               <span class="svc-name">Skin Fade</span>
               <span class="svc-price">$58</span>
+              <p class="svc-note"><a href="https://app.salonlofts.com/top_barber/schedule/service/662870">Book</a></p>
             </li>
             <li>
               <span class="svc-name">Classic Cut</span>
               <span class="svc-price">$53</span>
+              <p class="svc-note"><a href="https://app.salonlofts.com/top_barber/schedule/service/662868">Book</a></p>
             </li>
             <li>
               <span class="svc-name">Kids Cut</span>
               <span class="svc-price">$45</span>
+              <p class="svc-note"><a href="https://app.salonlofts.com/top_barber/schedule/service/662869">Book</a></p>
             </li>
           </ul>
         </div>
@@ -1352,7 +1544,7 @@
           <span>Top Barber Studio</span>
         </a>
         <p>Salon Lofts Flagler Village, Loft 12<br>540 N Andrews Ave, Fort Lauderdale, FL 33301</p>
-        <p><a href="sms:+17867705641">786.770.5641</a></p>
+        <p><a href="tel:+17867705641">Call 786.770.5641</a> · <a href="sms:+17867705641">Text</a></p>
         <p>By appointment &middot; Limited same-day availability</p>
         <p>© 2026 Top Barber Studio</p>
       </div>
@@ -1514,11 +1706,31 @@
 
     const heroFrames = [...document.querySelectorAll(".hero-slides img")];
     let heroFrame = 0;
+    const loadHeroFrame = (img) => {
+      if (!img || img.getAttribute("src") || !img.dataset.src) return;
+      img.src = img.dataset.src;
+    };
+    const loadRemainingHeroFrames = () => {
+      heroFrames.forEach(loadHeroFrame);
+    };
+    if (heroFrames.length > 1) {
+      const startHeroLoads = () => {
+        window.setTimeout(loadRemainingHeroFrames, 3200);
+      };
+      if (document.readyState === "complete") startHeroLoads();
+      else window.addEventListener("load", startHeroLoads, { once: true });
+    }
     if (!reduce && heroFrames.length > 1) {
       window.setInterval(() => {
         if (document.hidden) return;
-        heroFrame = (heroFrame + 1) % heroFrames.length;
-        heroFrames.forEach((img, i) => img.classList.toggle("is-on", i === heroFrame));
+        const next = (heroFrame + 1) % heroFrames.length;
+        loadHeroFrame(heroFrames[next]);
+        const swap = () => {
+          heroFrame = next;
+          heroFrames.forEach((img, i) => img.classList.toggle("is-on", i === heroFrame));
+        };
+        if (heroFrames[next].complete) swap();
+        else heroFrames[next].addEventListener("load", swap, { once: true });
       }, 4600);
     }
     const heroMedia = document.querySelector(".hero-slides");
